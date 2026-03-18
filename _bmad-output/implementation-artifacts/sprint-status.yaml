@@ -1,0 +1,77 @@
+# generated: 2026-03-14T13:40:19-03:00
+# project: pizza-delivery
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: d:/workspaces/workspace_html/pizza-delivery/_bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: "2026-03-14T13:40:19-03:00"
+project: "pizza-delivery"
+project_key: "NOKEY"
+tracking_system: "file-system"
+story_location: "d:/workspaces/workspace_html/pizza-delivery/_bmad-output/implementation-artifacts"
+
+development_status:
+  epic-1: in-progress
+  1-1-visualizacao-e-busca-no-cardapio: done
+  1-2-filtros-de-categoria-e-tamanho: ready-for-dev
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-montagem-do-pedido-adicao-e-meio-a-meio: backlog
+  2-2-gestao-do-carrinho-e-carrinho-de-compras: backlog
+  2-3-guest-checkout-e-opcoes-de-entrega: backlog
+  2-4-pagamento-e-confirmacao: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-rastreamento-e-notificacoes-push-e-tempo-real: backlog
+  3-2-gerenciamento-de-conta-opcional-e-historico: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-kanban-de-pedidos-e-alertas-em-tempo-real: backlog
+  4-2-gerenciamento-do-fluxo-e-detalhamento: backlog
+  epic-4-retrospective: optional
+
+  epic-5: backlog
+  5-1-impressao-automatica-via-print-agent: backlog
+  epic-5-retrospective: optional
+
+  epic-6: backlog
+  6-1-gestao-do-cardapio-crud-pizzas-e-bebidas: backlog
+  6-2-configuracoes-gerais-do-estabelecimento: backlog
+  epic-6-retrospective: optional
+
+  epic-7: backlog
+  7-1-dashboard-em-tempo-real-e-desempenho: backlog
+  7-2-relatorios-avancados-e-rankings-vendas-e-clientes: backlog
+  epic-7-retrospective: optional

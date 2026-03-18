@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Delivery — Design Directions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh
+        }
+
+        /* NAV */
+        nav {
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            position: sticky;
+            top: 0;
+            z-index: 100
+        }
+
+        nav h1 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f97316
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .tab-btn {
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: transparent;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: inherit;
+            transition: all .2s
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: #f97316;
+            color: #fff;
+            border-color: #f97316
+        }
+
+        /* LAYOUT */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px
+        }
+
+        .section {
+            display: none
+        }
+
+        .section.active {
+            display: block
+        }
+
+        .section-header {
+            margin-bottom: 32px
+        }
+
+        .section-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 6px
+        }
+
+        .section-header p {
+            font-size: 14px;
+            color: #64748b
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px
+        }
+
+        .badge-novel {
+            background: #7c3aed22;
+            color: #a78bfa;
+            border: 1px solid #7c3aed44
+        }
+
+        .badge-adapted {
+            background: #0369a122;
+            color: #38bdf8;
+            border: 1px solid #0369a144
+        }
+
+        /* PHONE FRAME */
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px
+        }
+
+        .device-frame {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 24px
+        }
+
+        .device-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 16px
+        }
+
+        .phone {
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+            max-width: 320px;
+            margin: 0 auto
+        }
+
+        .phone-screen {
+            padding: 0;
+            min-height: 580px;
+            position: relative
+        }
+
+        /* ─── DIRECTION A: MENU SCREEN ─── */
+        .dir-a-header {
+            background: #e8410a;
+            padding: 20px 16px 16px;
+            color: #fff
+        }
+
+        .dir-a-header h3 {
+            font-size: 20px;
+            font-weight: 800
+        }
+
+        .dir-a-header p {
+            font-size: 12px;
+            opacity: .85;
+            margin-top: 2px
+        }
+
+        .dir-a-search {
+            background: rgba(255, 255, 255, .2);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, .8);
+            font-size: 13px
+        }
+
+        .dir-a-filters {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px;
+            overflow-x: auto;
+            background: #fff0eb
+        }
+
+        .filter-chip {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            background: #fff;
+            border: 1.5px solid #e5e7eb;
+            color: #374151
+        }
+
+        .filter-chip.active {
+            background: #e8410a;
+            border-color: #e8410a;
+            color: #fff
+        }
+
+        .dir-a-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 12px 16px
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+            cursor: pointer;
+            transition: transform .15s
+        }
+
+        .product-card:hover {
+            transform: translateY(-2px)
+        }
+
+        .product-img {
+            height: 90px;
+            background: linear-gradient(135deg, #ff7043, #e8410a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            position: relative
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: #ffc107;
+            color: #1a1a1a;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 10px
+        }
+
+        .product-info {
+            padding: 10px
+        }
+
+        .product-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #111827
+        }
+
+        .product-desc {
+            font-size: 10px;
+            color: #6b7280;
+            margin-top: 2px;
+            line-height: 1.4
+        }
+
+        .product-price {
+            font-size: 13px;
+            font-weight: 700;
+            color: #e8410a;
+            margin-top: 6px
+        }
+
+        .dir-a-fab {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            background: #e8410a;
+            color: #fff;
+            border-radius: 24px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(232, 65, 10, .45);
+            cursor: pointer
+        }
+
+        /* ─── DIRECTION B: CHECKOUT SCREEN ─── */
+        .dir-b-header {
+            background: #fff;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #f3f4f6
+        }
+
+        .back-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            color: #374151
+        }
+
+        .dir-b-header h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111827
+        }
+
+        .checkout-body {
+            padding: 16px;
+            background: #f9fafb;
+            min-height: 500px
+        }
+
+        .form-section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px
+        }
+
+        .form-section h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .field {
+            margin-bottom: 10px
+        }
+
+        .field label {
+            font-size: 11px;
+            font-weight: 500;
+            color: #6b7280;
+            display: block;
+            margin-bottom: 4px
+        }
+
+        .field input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #e5e7eb;
+            font-size: 13px;
+            color: #111827;
+            font-family: inherit;
+            outline: none
+        }
+
+        .field input:focus {
+            border-color: #e8410a
+        }
+
+        .field input.active {
+            border-color: #e8410a;
+            background: #fff8f6
+        }
+
+        .payment-opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px
+        }
+
+        .pay-opt {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1.5px solid #e5e7eb;
+            text-align: center;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            color: #374151
+        }
+
+        .pay-opt.selected {
+            border-color: #e8410a;
+            background: #fff0eb;
+            color: #e8410a
+        }
+
+        .pay-opt .pay-icon {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 4px
+        }
+
+        .confirm-btn {
+            width: 100%;
+            background: #e8410a;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 8px;
+            box-shadow: 0 4px 12px rgba(232, 65, 10, .35)
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 4px
+        }
+
+        .price-row.total {
+            font-size: 14px;
+            font-weight: 700;
+            color: #111827;
+            border-top: 1px solid #f3f4f6;
+            padding-top: 8px;
+            margin-top: 8px
+        }
+
+        /* ─── DIRECTION C: MANAGER DARK ─── */
+        .tablet-frame {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+            max-width: 680px;
+            margin: 0 auto
+        }
+
+        .mgr-screen {
+            background: #0f172a;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .mgr-topbar {
+            background: #1e293b;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #334155
+        }
+
+        .mgr-topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .mgr-brand {
+            font-size: 15px;
+            font-weight: 800;
+            color: #f97316
+        }
+
+        .mgr-stats {
+            display: flex;
+            gap: 16px
+        }
+
+        .mgr-stat {
+            text-align: center
+        }
+
+        .mgr-stat-val {
+            font-size: 18px;
+            font-weight: 800;
+            color: #f1f5f9
+        }
+
+        .mgr-stat-lbl {
+            font-size: 10px;
+            color: #64748b;
+            font-weight: 500
+        }
+
+        .mgr-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            padding: 16px;
+            flex: 1
+        }
+
+        .mgr-col-header {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 10px;
+            padding: 6px 10px;
+            border-radius: 6px
+        }
+
+        .col-received {
+            color: #94a3b8;
+            background: #1e293b
+        }
+
+        .col-prep {
+            color: #fbbf24;
+            background: #1e293b
+        }
+
+        .col-delivery {
+            color: #34d399;
+            background: #1e293b
+        }
+
+        .order-card {
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .order-card:hover {
+            background: #263348
+        }
+
+        .order-card.new-order {
+            border-left-color: #f97316;
+            animation: pulse 2s infinite
+        }
+
+        .order-card.in-prep {
+            border-left-color: #fbbf24
+        }
+
+        .order-card.urgent {
+            border-left-color: #ef4444;
+            background: #2d1515
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(249, 115, 22, .4)
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(249, 115, 22, 0)
+            }
+        }
+
+        .order-num {
+            font-size: 13px;
+            font-weight: 700;
+            color: #f1f5f9
+        }
+
+        .order-customer {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 2px
+        }
+
+        .order-items {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 6px;
+            line-height: 1.5
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px
+        }
+
+        .order-time {
+            font-size: 11px;
+            font-weight: 600
+        }
+
+        .time-ok {
+            color: #34d399
+        }
+
+        .time-warn {
+            color: #fbbf24
+        }
+
+        .time-urgent {
+            color: #ef4444
+        }
+
+        .order-action {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit
+        }
+
+        .btn-accept {
+            background: #f97316;
+            color: #fff
+        }
+
+        .btn-advance {
+            background: #1d4ed8;
+            color: #fff
+        }
+
+        /* ─── DIRECTION D: STATUS TRACKER ─── */
+        .tracker-screen {
+            background: #fff;
+            padding: 0;
+            min-height: 560px
+        }
+
+        .tracker-header {
+            background: #e8410a;
+            padding: 24px 20px 48px;
+            color: #fff
+        }
+
+        .tracker-header small {
+            font-size: 11px;
+            opacity: .8
+        }
+
+        .tracker-header h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-top: 4px
+        }
+
+        .tracker-card {
+            background: #fff;
+            border-radius: 20px;
+            margin: -28px 16px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .12);
+            padding: 20px
+        }
+
+        .stepper {
+            display: flex;
+            align-items: flex-start;
+            gap: 0
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative
+        }
+
+        .step-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1
+        }
+
+        .step-dot.done {
+            background: #e8410a;
+            color: #fff
+        }
+
+        .step-dot.active {
+            background: #e8410a;
+            color: #fff;
+            box-shadow: 0 0 0 4px rgba(232, 65, 10, .2)
+        }
+
+        .step-dot.pending {
+            background: #f3f4f6;
+            color: #9ca3af;
+            border: 2px solid #e5e7eb
+        }
+
+        .step-line {
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            right: -50%;
+            height: 2px;
+            z-index: 0
+        }
+
+        .step-line.done {
+            background: #e8410a
+        }
+
+        .step-line.pending {
+            background: #e5e7eb
+        }
+
+        .step-label {
+            font-size: 10px;
+            color: #6b7280;
+            font-weight: 500;
+            line-height: 1.3
+        }
+
+        .step-label.active-label {
+            color: #e8410a;
+            font-weight: 700
+        }
+
+        .tracker-info {
+            padding: 16px;
+            margin-top: 4px
+        }
+
+        .tracker-info-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px
+        }
+
+        .info-box {
+            flex: 1;
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center
+        }
+
+        .info-box-val {
+            font-size: 18px;
+            font-weight: 800;
+            color: #111827
+        }
+
+        .info-box-lbl {
+            font-size: 10px;
+            color: #6b7280;
+            margin-top: 2px
+        }
+
+        .rating-prompt {
+            background: #fff8f6;
+            border: 1.5px solid #fee2e2;
+            border-radius: 12px;
+            padding: 14px;
+            margin: 8px 16px
+        }
+
+        .rating-prompt p {
+            font-size: 12px;
+            color: #374151;
+            margin-bottom: 10px;
+            font-weight: 500
+        }
+
+        .stars {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer
+        }
+
+        .star {
+            color: #d1d5db;
+            transition: color .15s
+        }
+
+        .star.active {
+            color: #ffc107
+        }
+
+        /* ─── DIRECTION E: HALF AND HALF ─── */
+        .hh-header {
+            background: #fff;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #f3f4f6
+        }
+
+        .step-indicator {
+            display: flex;
+            gap: 6px;
+            margin-left: auto
+        }
+
+        .step-dot-sm {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e5e7eb
+        }
+
+        .step-dot-sm.active {
+            background: #e8410a
+        }
+
+        .hh-body {
+            background: #f9fafb;
+            min-height: 480px
+        }
+
+        .hh-section-label {
+            padding: 12px 16px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: .06em
+        }
+
+        .pizza-preview {
+            margin: 0 16px 12px;
+            background: #fff;
+            border-radius: 16px;
+            height: 120px;
+            display: flex;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+            overflow: hidden
+        }
+
+        .pizza-half {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 600
+        }
+
+        .pizza-half-a {
+            background: #fff8f6;
+            color: #e8410a;
+            border-right: 2px dashed #fca37d
+        }
+
+        .pizza-half-b {
+            background: #f9fafb;
+            color: #6b7280
+        }
+
+        .pizza-divider {
+            width: 2px;
+            background: repeating-linear-gradient(to bottom, #fca37d 0, #fca37d 6px, transparent 6px, transparent 12px)
+        }
+
+        .flavor-list {
+            padding: 0 16px
+        }
+
+        .flavor-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #fff;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            border: 1.5px solid #e5e7eb;
+            transition: all .15s
+        }
+
+        .flavor-item.selected {
+            border-color: #e8410a;
+            background: #fff8f6
+        }
+
+        .flavor-emoji {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            background: #f3f4f6;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .flavor-item.selected .flavor-emoji {
+            background: #fff0eb
+        }
+
+        .flavor-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #111827
+        }
+
+        .flavor-desc {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 1px
+        }
+
+        .flavor-check {
+            margin-left: auto;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #e8410a;
+            color: #fff;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px
+        }
+
+        .flavor-item.selected .flavor-check {
+            display: flex
+        }
+
+        .hh-cta {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            background: #e8410a;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer
+        }
+
+        /* LEGEND */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #94a3b8
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h1>🍕 Pizza Delivery — Design Directions</h1>
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showSection('menu')">A · Cardápio</button>
+            <button class="tab-btn" onclick="showSection('checkout')">B · Checkout</button>
+            <button class="tab-btn" onclick="showSection('manager')">C · Manager</button>
+            <button class="tab-btn" onclick="showSection('tracker')">D · Rastreamento</button>
+            <button class="tab-btn" onclick="showSection('halfhalf')">E · Meio a Meio + Obs</button>
+            <button class="tab-btn" onclick="showSection('drinks')">F · Acompanhamentos</button>
+            <button class="tab-btn" onclick="showSection('combo')">G · Fluxo Combo</button>
+        </div>
+    </nav>
+
+    <!-- ════ A: MENU ════ -->
+    <div id="section-menu" class="section active">
+        <div class="container">
+            <div class="section-header">
+                <h2>Direção A — Cardápio do Cliente <span class="badge badge-adapted">Padrão Estabelecido</span></h2>
+                <p>Mobile-first · Fotos grandes · Filtros por categoria · Floating cart button</p>
+            </div>
+            <div class="device-grid">
+                <div class="device-frame">
+                    <div class="device-label">📱 iPhone / Android — Cardápio</div>
+                    <div class="phone">
+                        <div class="phone-screen" style="position:relative">
+                            <div class="dir-a-header">
+                                <h3>🍕 Bella Pizza</h3>
+                                <p>Entrega em até 40 min · Taxa: R$ 5,00</p>
+                                <div class="dir-a-search">🔍 Buscar sabores...</div>
+                            </div>
+                            <div class="dir-a-filters">
+                                <div class="filter-chip active">Todos</div>
+                                <div class="filter-chip">Tradicional</div>
+                                <div class="filter-chip">Especial</div>
+                                <div class="filter-chip">Premium</div>
+                                <div class="filter-chip">Doces</div>
+                            </div>
+                            <div class="dir-a-grid">
+                                <div class="product-card">
+                                    <div class="product-img">🍕<div class="product-badge">⭐ Mais Pedido</div>
+                                    </div>
+                                    <div class="product-info">
+                                        <div class="product-name">Calabresa</div>
+                                        <div class="product-desc">Mussarela, calabresa, cebola</div>
+                                        <div class="product-price">R$ 42,90</div>
+                                    </div>
+                                </div>
+                                <div class="product-card">
+                                    <div class="product-img" style="background:linear-gradient(135deg,#ff9800,#f44336)">
+                                        🧀<div class="product-badge" style="background:#ef4444;color:#fff">🔥 Novidade
+                                        </div>
+                                    </div>
+                                    <div class="product-info">
+                                        <div class="product-name">Frango c/ Catupiry</div>
+                                        <div class="product-desc">Frango desfiado, catupiry</div>
+                                        <div class="product-price">R$ 48,90</div>
+                                    </div>
+                                </div>
+                                <div class="product-card">
+                                    <div class="product-img" style="background:linear-gradient(135deg,#4caf50,#8bc34a)">
+                                        🌿</div>
+                                    <div class="product-info">
+                                        <div class="product-name">Portuguesa</div>
+                                        <div class="product-desc">Presunto, ovos, cebola</div>
+                                        <div class="product-price">R$ 44,90</div>
+                                    </div>
+                                </div>
+                                <div class="product-card">
+                                    <div class="product-img" style="background:linear-gradient(135deg,#9c27b0,#673ab7)">
+                                        🍫</div>
+                                    <div class="product-info">
+                                        <div class="product-name">Chocolate</div>
+                                        <div class="product-desc">Chocolate ao leite, morango</div>
+                                        <div class="product-price">R$ 46,90</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dir-a-fab">🛒 Ver carrinho · <strong>R$ 91,80</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="device-frame">
+                    <div class="device-label">📋 Decisões de UX</div>
+                    <div style="padding:8px">
+                        <div style="margin-bottom:16px">
+                            <p style="font-size:13px;font-weight:700;color:#f1f5f9;margin-bottom:8px">✅ O que está sendo
+                                demonstrado:</p>
+                            <ul style="font-size:12px;color:#94a3b8;line-height:2;padding-left:16px">
+                                <li>Header colorido com cor primária — identidade imediata</li>
+                                <li>Barra de busca integrada ao header</li>
+                                <li>Filtros em chips horizontais — scroll fácil</li>
+                                <li>Cards em grid 2 colunas — foto grande acima, info abaixo</li>
+                                <li>Badges contextuais na foto do produto</li>
+                                <li>Floating cart button com total visível</li>
+                                <li>Cor laranja-vermelho #E8410A aplicada consistentemente</li>
+                            </ul>
+                        </div>
+                        <div style="margin-bottom:16px">
+                            <p style="font-size:13px;font-weight:700;color:#f1f5f9;margin-bottom:8px">🎯 Princípios
+                                aplicados:</p>
+                            <ul style="font-size:12px;color:#94a3b8;line-height:2;padding-left:16px">
+                                <li>"Zero dúvida" — categorias visíveis, busca acessível</li>
+                                <li>"Menos esforço" — cart sempre visível, sem menu extra</li>
+                                <li>Foto grande como motor de apetite/conversão</li>
+                                <li>Preço destacado em cor primária</li>
+                            </ul>
+                        </div>
+                        <div style="background:#1e293b;border-radius:10px;padding:12px">
+                            <p style="font-size:11px;color:#64748b;font-weight:600;margin-bottom:6px">TOKENS APLICADOS
+                            </p>
+                            <div style="display:flex;flex-direction:column;gap:4px">
+                                <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:#94a3b8">
+                                    <div style="width:14px;height:14px;border-radius:3px;background:#e8410a"></div>
+                                    --color-primary
+                                </div>
+                                <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:#94a3b8">
+                                    <div style="width:14px;height:14px;border-radius:3px;background:#ffc107"></div>
+                                    --color-secondary (badges)
+                                </div>
+                                <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:#94a3b8">
+                                    <div
+                                        style="width:14px;height:14px;border-radius:3px;background:#fafafa;border:1px solid #334155">
+                                    </div>--color-surface
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ B: CHECKOUT ════ -->
+    <div id="section-checkout" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Direção B — Checkout Guest <span class="badge badge-adapted">Padrão Estabelecido</span></h2>
+                <p>Uma tela · Campos mínimos · Teclado correto por campo · CTA único e grande</p>
+            </div>
+            <div class="device-grid">
+                <div class="device-frame">
+                    <div class="device-label">📱 Checkout — Uma Tela</div>
+                    <div class="phone">
+                        <div class="dir-b-header">
+                            <div class="back-btn">‹</div>
+                            <h3>Finalizar Pedido</h3>
+                        </div>
+                        <div class="checkout-body">
+                            <div class="form-section">
+                                <h4>👤 Seus dados</h4>
+                                <div class="field"><label>Telefone</label><input type="tel" value="(11) 98765-4321" class="active" readonly>
+                                    <div style="font-size:10px;color:#22c55e;margin-top:4px">✓ Identificamos seus dados pelo telefone</div>
+                                </div>
+                                <div class="field"><label>Nome</label><input type="text" value="Marcos Silva" readonly></div>
+                            </div>
+                            <div class="form-section">
+                                <h4>🚚 Opções de entrega</h4>
+                                <div class="payment-opts" style="margin-bottom:12px">
+                                    <div class="pay-opt selected"><span class="pay-icon">🛵</span>Receber no endereço</div>
+                                    <div class="pay-opt"><span class="pay-icon">🏪</span>Retirada na loja</div>
+                                </div>
+                                
+                                <div style="background:#fff8f6;border-radius:8px;padding:10px;margin-bottom:12px;font-size:11px;color:#e8410a;display:flex;align-items:center;gap:6px">
+                                    ⏱ <b>Tempo médio de espera:</b> 30-45 minutos
+                                </div>
+
+                                <div class="field"><label>Rua e número</label><input type="text"
+                                        value="Rua das Acácias, 423" readonly></div>
+                                <div class="field"><label>Complemento (opcional)</label><input type="text"
+                                        placeholder="Apto, bloco..." readonly></div>
+                            </div>
+                            <div class="form-section">
+                                <h4>💳 Pagamento</h4>
+                                <div class="payment-opts">
+                                    <div class="pay-opt selected"><span class="pay-icon">💵</span>Dinheiro</div>
+                                    <div class="pay-opt"><span class="pay-icon">💳</span>Crédito</div>
+                                    <div class="pay-opt"><span class="pay-icon">💳</span>Débito</div>
+                                    <div class="pay-opt"><span class="pay-icon">🟢</span>Pix</div>
+                                </div>
+                                <div class="field" style="margin-top:10px"><label>Troco para quanto?</label><input
+                                        type="number" value="100" readonly></div>
+                            </div>
+                            <div class="form-section">
+                                <h4>🧾 Resumo</h4>
+                                <div class="price-row"><span>Calabresa Grande</span><span>R$ 42,90</span></div>
+                                <div class="price-row"><span>Frango G (meio a meio)</span><span>R$ 48,90</span></div>
+                                <div class="price-row"><span>Taxa de entrega</span><span>R$ 5,00</span></div>
+                                <div class="price-row total"><span>Total</span><span>R$ 96,80</span></div>
+                            </div>
+                            <button class="confirm-btn">Confirmar Pedido 🍕</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="device-frame">
+                    <div class="device-label">📋 Decisões de UX</div>
+                    <div style="padding:8px">
+                        <p style="font-size:13px;font-weight:700;color:#f1f5f9;margin-bottom:8px">✅ O que está sendo
+                            demonstrado:</p>
+                        <ul style="font-size:12px;color:#94a3b8;line-height:2;padding-left:16px;margin-bottom:16px">
+                            <li>Telefone como 1º campo: chave para preencher nome e endereço via localStorage.</li>
+                            <li>Opções de Entega: Receber no Endereço (30-45m) vs Retirada (15-20m, s/ taxa).</li>
+                            <li>Tudo em uma tela scrollável — sem múltiplas páginas</li>
+                            <li>Tipo de teclado adequado por campo (tel, number)</li>
+                            <li>Campos de pagamento em grid 2x2 — visual e rápido</li>
+                            <li>Campo "troco" aparece condicionalmente (Dinheiro ativo)</li>
+                            <li>CTA único, grande, laranja quente com shadow</li>
+                        </ul>
+                        <div style="background:#1e293b;border-radius:10px;padding:12px">
+                            <p style="font-size:11px;color:#64748b;font-weight:600;margin-bottom:8px">ANTI-PADRÕES
+                                EVITADOS</p>
+                            <ul style="font-size:11px;color:#f87171;line-height:2;padding-left:14px">
+                                <li>❌ Login obrigatório</li>
+                                <li>❌ Wizard com múltiplas páginas</li>
+                                <li>❌ Validação agressiva mid-input</li>
+                                <li>❌ Campos desnecessários (CPF, e-mail)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ C: MANAGER ════ -->
+    <div id="section-manager" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Direção C — Painel Manager <span class="badge badge-novel">Dark Mode Operacional</span></h2>
+                <p>Kanban de pedidos · Tempo decorrido com cor progressiva · Alertas sem pânico</p>
+            </div>
+            <div class="device-frame" style="max-width:780px;margin:0 auto">
+                <div class="device-label">📺 Tablet / Desktop — Painel Manager (sábado, 20h)</div>
+                <div class="tablet-frame" style="position:relative">
+                    <div class="mgr-screen">
+                        <div class="mgr-topbar">
+                            <div class="mgr-topbar-left">
+                                <div class="mgr-brand">🍕 Bella Pizza</div>
+                                <div style="width:8px;height:8px;border-radius:50%;background:#22c55e"></div>
+                                <span style="font-size:11px;color:#64748b">Online · Aberto</span>
+                            </div>
+                            <div class="mgr-stats">
+                                <div class="mgr-stat">
+                                    <div class="mgr-stat-val">47</div>
+                                    <div class="mgr-stat-lbl">Pedidos hoje</div>
+                                </div>
+                                <div class="mgr-stat">
+                                    <div class="mgr-stat-val" style="color:#fbbf24">8</div>
+                                    <div class="mgr-stat-lbl">Em andamento</div>
+                                </div>
+                                <div class="mgr-stat">
+                                    <div class="mgr-stat-val" style="color:#22c55e">R$ 3.840</div>
+                                    <div class="mgr-stat-lbl">Receita hoje</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mgr-content">
+                            <!-- COLUNA RECEBIDOS -->
+                            <div>
+                                <div class="mgr-col-header col-received">📥 Recebidos (2)</div>
+                                <div class="order-card new-order">
+                                    <div class="order-num">#1089 — NOVO!</div>
+                                    <div class="order-customer">👤 Carlos · Pix</div>
+                                    <div class="order-items">• Calabresa G<br>• Refri 2L</div>
+                                    <div class="order-footer">
+                                        <span class="order-time time-ok">⏱ 0 min</span>
+                                        <div style="display:flex;gap:4px">
+                                            <button class="order-action" style="background:transparent;border:1px solid #475569;color:#94a3b8">Cancelar</button>
+                                            <button class="order-action btn-accept">Aceitar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="order-card" style="border-left-color:#94a3b8">
+                                    <div class="order-num">#1088</div>
+                                    <div class="order-customer">👤 Fernanda · Crédito</div>
+                                    <div class="order-items">• Meio a meio: Frango + Portug. G<br>• Sem cebola na metade
+                                        2</div>
+                                    <div class="order-footer">
+                                        <span class="order-time time-warn">⏱ 4 min</span>
+                                        <button class="order-action btn-accept">Aceitar</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- COLUNA EM PREPARO -->
+                            <div>
+                                <div class="mgr-col-header col-prep">🔥 Em Preparo (4)</div>
+                                <div class="order-card in-prep">
+                                    <div class="order-num">#1087</div>
+                                    <div class="order-customer">👤 Roberto · Dinheiro (troco R$50)</div>
+                                    <div class="order-items">• 4 Queijos G × 2<br>• Refri 600ml × 2</div>
+                                    <div class="order-footer">
+                                        <span class="order-time time-warn">⏱ 12 min</span>
+                                        <button class="order-action btn-advance">Pronto</button>
+                                    </div>
+                                </div>
+                                <div class="order-card urgent">
+                                    <div class="order-num">#1084 ⚠️</div>
+                                    <div class="order-customer">👤 Ana · Pix</div>
+                                    <div class="order-items">• Especial Premium G — obs: SEM molho</div>
+                                    <div class="order-footer">
+                                        <span class="order-time time-urgent">⏱ 23 min</span>
+                                        <button class="order-action btn-advance">Pronto</button>
+                                    </div>
+                                </div>
+                                <div class="order-card in-prep">
+                                    <div class="order-num">#1086</div>
+                                    <div class="order-customer">👤 Sandra · Débito</div>
+                                    <div class="order-items">• Calabresa M + Doce M</div>
+                                    <div class="order-footer">
+                                        <span class="order-time time-ok">⏱ 8 min</span>
+                                        <button class="order-action btn-advance">Pronto</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- COLUNA SAIU -->
+                            <div>
+                                <div class="mgr-col-header col-delivery">🛵 Saiu p/ Entrega (2)</div>
+                                <div class="order-card" style="border-left-color:#34d399">
+                                    <div class="order-num">#1083</div>
+                                    <div class="order-customer">👤 Paulo · Centro</div>
+                                    <div class="order-items">• Portuguesa G × 2</div>
+                                    <div class="order-footer">
+                                        <span class="order-time time-ok">⏱ 15 min</span>
+                                        <button class="order-action"
+                                            style="background:#334155;color:#94a3b8">Entregue</button>
+                                    </div>
+                                </div>
+                                <div class="order-card" style="border-left-color:#34d399">
+                                    <div class="order-num">#1082</div>
+                                    <div class="order-customer">👤 Lucia · Jardins</div>
+                                    <div class="order-items">• Combo Especial</div>
+                                    <div class="order-footer">
+                                        <span class="order-time time-warn">⏱ 28 min</span>
+                                        <button class="order-action"
+                                            style="background:#334155;color:#94a3b8">Entregue</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Cancelamento (demonstrativo) -->
+                    <div style="position:absolute;inset:0;background:rgba(15,23,42,0.85);display:flex;align-items:center;justify-content:center;z-index:100;backdrop-filter:blur(2px)">
+                        <div style="background:#1e293b;width:340px;border-radius:12px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,0.5);border:1px solid #334155">
+                            <h4 style="color:#f87171;margin-bottom:8px;font-size:16px">Cancelar Pedido #1084</h4>
+                            <p style="color:#94a3b8;font-size:12px;margin-bottom:16px">O cliente será notificado. Selecione o motivo:</p>
+                            
+                            <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+                                <label style="display:flex;align-items:center;gap:8px;color:#e2e8f0;font-size:13px;cursor:pointer">
+                                    <input type="radio" name="cancel_reason" checked> Demora na entrega
+                                </label>
+                                <label style="display:flex;align-items:center;gap:8px;color:#e2e8f0;font-size:13px;cursor:pointer">
+                                    <input type="radio" name="cancel_reason"> Sabor diferente do pedido
+                                </label>
+                                <label style="display:flex;align-items:center;gap:8px;color:#e2e8f0;font-size:13px;cursor:pointer">
+                                    <input type="radio" name="cancel_reason"> Pizza queimada
+                                </label>
+                                <label style="display:flex;align-items:center;gap:8px;color:#e2e8f0;font-size:13px;cursor:pointer">
+                                    <input type="radio" name="cancel_reason"> Outro motivo...
+                                </label>
+                            </div>
+                            <textarea placeholder="Detalhes opcionais do cancelamento..." style="width:100%;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;color:#f1f5f9;font-size:12px;resize:none;height:60px;margin-bottom:16px"></textarea>
+                            
+                            <div style="display:flex;gap:8px">
+                                <button style="flex:1;background:transparent;border:1px solid #475569;color:#cbd5e1;padding:12px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600">Voltar</button>
+                                <button style="flex:1;background:#ef4444;border:none;color:#fff;padding:12px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px">Confirmar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ D: TRACKER ════ -->
+    <div id="section-tracker" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Direção D — Rastreamento do Pedido <span class="badge badge-adapted">Padrão Estabelecido</span></h2>
+                <p>Stepper de status · Tempo estimado · Avaliação pós-entrega · Fallback sem push</p>
+            </div>
+            <div class="device-grid">
+                <div class="device-frame">
+                    <div class="device-label">📱 Tela de Rastreamento (status: Em Preparo)</div>
+                    <div class="phone">
+                        <div class="tracker-screen">
+                            <div class="tracker-header">
+                                <small>Pedido confirmado • há 8 min</small>
+                                <h3>🍕 Pedido #1089 recebido!</h3>
+                            </div>
+                            <div class="tracker-card">
+                                <div class="stepper">
+                                    <div class="step">
+                                        <div style="position:relative">
+                                            <div class="step-dot done">✓</div>
+                                            <div class="step-line done"></div>
+                                        </div>
+                                        <div class="step-label">Recebido</div>
+                                    </div>
+                                    <div class="step">
+                                        <div style="position:relative">
+                                            <div class="step-dot active">🔥</div>
+                                            <div class="step-line pending"></div>
+                                        </div>
+                                        <div class="step-label active-label">Em Preparo</div>
+                                    </div>
+                                    <div class="step">
+                                        <div style="position:relative">
+                                            <div class="step-dot pending">🛵</div>
+                                            <div class="step-line pending"></div>
+                                        </div>
+                                        <div class="step-label">Saiu</div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-dot pending">✅</div>
+                                        <div class="step-label">Entregue</div>
+                                    </div>
+                                </div>
+                                <div
+                                    style="margin-top:12px;padding:10px;background:#fff8f6;border-radius:8px;font-size:12px;color:#e8410a;text-align:center;font-weight:600">
+                                    🔥 Sua pizza está sendo preparada!
+                                </div>
+                            </div>
+                            <div class="tracker-info">
+                                <div class="tracker-info-row">
+                                    <div class="info-box">
+                                        <div class="info-box-val">~30min</div>
+                                        <div class="info-box-lbl">Tempo estimado</div>
+                                    </div>
+                                    <div class="info-box">
+                                        <div class="info-box-val">R$ 96,80</div>
+                                        <div class="info-box-lbl">Total do pedido</div>
+                                    </div>
+                                </div>
+                                <div
+                                    style="background:#f9fafb;border-radius:10px;padding:12px;font-size:11px;color:#6b7280">
+                                    <strong style="color:#111827">Resumo do pedido:</strong><br>
+                                    • Calabresa Grande<br>
+                                    • Frango c/ Catupiry G (½ + ½ Portuguesa)<br>
+                                    • Pagamento: Dinheiro — troco p/ R$100
+                                </div>
+                                <div
+                                    style="margin-top:10px;padding:10px;background:#f9fafb;border-radius:8px;display:flex;align-items:center;gap:8px;font-size:12px;color:#6b7280">
+                                    💬 <span>Problema com o pedido? <a href="#"
+                                            style="color:#e8410a;font-weight:600">Fale conosco no WhatsApp</a></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="device-frame">
+                    <div class="device-label">📱 Tela de Avaliação (pós-entrega)</div>
+                    <div class="phone">
+                        <div class="tracker-screen">
+                            <div class="tracker-header" style="background:#22c55e;padding-bottom:48px">
+                                <small>Pedido entregue • há 2 min</small>
+                                <h3>✅ Chegou! Bom apetite 🍕</h3>
+                            </div>
+                            <div class="tracker-card">
+                                <div class="stepper">
+                                    <div class="step">
+                                        <div class="step-dot done">✓</div>
+                                        <div class="step-label">Recebido</div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-dot done">✓</div>
+                                        <div class="step-label">Em Preparo</div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-dot done">✓</div>
+                                        <div class="step-label">Saiu</div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-dot done" style="background:#22c55e">✅</div>
+                                        <div class="step-label active-label" style="color:#22c55e">Entregue</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="rating-prompt" style="margin-top:12px">
+                                <p>Como foi sua experiência? (opcional)</p>
+                                <div class="stars">
+                                    <span class="star active">★</span>
+                                    <span class="star active">★</span>
+                                    <span class="star active">★</span>
+                                    <span class="star active">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                                <div style="margin-top:10px">
+                                    <textarea placeholder="Quer deixar um comentário? (opcional)"
+                                        style="width:100%;border:1.5px solid #e5e7eb;border-radius:8px;padding:10px;font-size:12px;font-family:inherit;resize:none;height:64px;outline:none"></textarea>
+                                </div>
+                                <button
+                                    style="width:100%;background:#e8410a;color:#fff;border:none;border-radius:10px;padding:12px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:8px">Enviar
+                                    avaliação</button>
+                                <button
+                                    style="width:100%;background:transparent;color:#9ca3af;border:none;padding:8px;font-size:12px;font-family:inherit;cursor:pointer">Pular</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ E: HALF AND HALF ════ -->
+    <div id="section-halfhalf" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Direção E — Seletor Meio a Meio <span class="badge badge-novel">UX Proprietária</span></h2>
+                <p>2 passos sequenciais · Preview visual da pizza dividida · Sem sobrecarga cognitiva</p>
+            </div>
+            <div class="device-grid">
+                <div class="device-frame">
+                    <div class="device-label">📱 Passo 1 — Escolha o 1º sabor</div>
+                    <div class="phone">
+                        <div style="background:#fff;min-height:580px;position:relative">
+                            <div class="hh-header">
+                                <div class="back-btn">‹</div>
+                                <div>
+                                    <div style="font-size:15px;font-weight:700;color:#111827">Meio a Meio</div>
+                                    <div style="font-size:11px;color:#9ca3af">Escolha o 1º sabor</div>
+                                </div>
+                                <div class="step-indicator">
+                                    <div class="step-dot-sm active"></div>
+                                    <div class="step-dot-sm"></div>
+                                </div>
+                            </div>
+                            <div class="hh-body">
+                                <div class="pizza-preview">
+                                    <div class="pizza-half pizza-half-a">🍕<br><span
+                                            style="font-size:10px">Calabresa</span></div>
+                                    <div class="pizza-half pizza-half-b">?<br><span style="font-size:10px">2º
+                                            sabor</span></div>
+                                </div>
+                                <div class="hh-section-label">Escolha o 1º sabor (metade esquerda)</div>
+                                <div class="flavor-list">
+                                    <div class="flavor-item selected">
+                                        <div class="flavor-emoji">🍕</div>
+                                        <div>
+                                            <div class="flavor-name">Calabresa</div>
+                                            <div class="flavor-desc">Mussarela, calabresa, cebola</div>
+                                        </div>
+                                        <div class="flavor-check">✓</div>
+                                    </div>
+                                    <div class="flavor-item">
+                                        <div class="flavor-emoji">🧀</div>
+                                        <div>
+                                            <div class="flavor-name">Frango c/ Catupiry</div>
+                                            <div class="flavor-desc">Frango desfiado, catupiry cremoso</div>
+                                        </div>
+                                        <div class="flavor-check">✓</div>
+                                    </div>
+                                    <div class="flavor-item">
+                                        <div class="flavor-emoji">🌿</div>
+                                        <div>
+                                            <div class="flavor-name">Portuguesa</div>
+                                            <div class="flavor-desc">Presunto, ovos, cebola, azeitona</div>
+                                        </div>
+                                        <div class="flavor-check">✓</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="hh-cta">Próximo: escolher 2º sabor →</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="device-frame">
+                    <div class="device-label">📱 Passo 2 + Campo de Observação</div>
+                    <div class="phone">
+                        <div style="background:#fff;min-height:580px;position:relative">
+                            <div class="hh-header">
+                                <div class="back-btn">‹</div>
+                                <div>
+                                    <div style="font-size:15px;font-weight:700;color:#111827">Calabresa + 4 Queijos
+                                    </div>
+                                    <div style="font-size:11px;color:#9ca3af">Pizza Grande · 2 sabores</div>
+                                </div>
+                                <div class="step-indicator">
+                                    <div class="step-dot-sm active" style="background:#e8410a"></div>
+                                    <div class="step-dot-sm active" style="background:#e8410a"></div>
+                                </div>
+                            </div>
+                            <div class="hh-body">
+                                <div class="pizza-preview">
+                                    <div class="pizza-half pizza-half-a">🍕<br><span style="font-size:10px">Calabresa
+                                            ✓</span></div>
+                                    <div class="pizza-half" style="background:#fff8f6;color:#e8410a">🧀<br><span
+                                            style="font-size:10px">4 Queijos ✓</span></div>
+                                </div>
+                                <!-- Campo de Observação -->
+                                <div
+                                    style="margin:0 16px 12px;background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+                                    <div style="font-size:11px;font-weight:700;color:#374151;margin-bottom:8px">📝
+                                        Alguma observação? <span style="font-weight:400;color:#9ca3af">(opcional)</span>
+                                    </div>
+                                    <textarea placeholder="Ex: sem cebola, bem passada, borda recheada..."
+                                        style="width:100%;border:1.5px solid #e5e7eb;border-radius:8px;padding:10px;font-size:12px;font-family:inherit;resize:none;height:56px;outline:none;color:#374151">Sem cebola na metade da calabresa</textarea>
+                                </div>
+                                <div class="hh-section-label">Confirmação do item</div>
+                                <div
+                                    style="margin:0 16px;background:#fff;border-radius:12px;padding:14px;border:1.5px solid #e8410a">
+                                    <div style="font-size:12px;font-weight:700;color:#111827;margin-bottom:6px">Pizza
+                                        Grande — Meio a Meio</div>
+                                    <div style="font-size:12px;color:#374151;line-height:1.7">½ Calabresa · ½ 4 Queijos
+                                    </div>
+                                    <div style="font-size:11px;color:#e8410a;margin-top:4px">⚠️ Sem cebola na metade da
+                                        calabresa</div>
+                                    <div
+                                        style="display:flex;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid #f3f4f6">
+                                        <span style="font-size:12px;color:#6b7280">Preço cobrado pelo maior valor</span>
+                                        <span style="font-size:14px;font-weight:700;color:#e8410a">R$ 48,90</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="hh-cta" style="bottom:16px">Adicionar ao carrinho 🛒</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ F: ACOMPANHAMENTOS ════ -->
+    <div id="section-drinks" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Direção F — Acompanhamentos <span class="badge badge-novel">UX Proprietária</span></h2>
+                <p>Seleção de bebidas/acompanhamentos · Choose up to N · Checkboxes visuais · Após seleção de sabores
+                </p>
+            </div>
+            <div class="device-grid">
+                <div class="device-frame">
+                    <div class="device-label">📱 Escolha de Acompanhamento (após pizza)</div>
+                    <div class="phone">
+                        <div style="background:#fff;min-height:600px;position:relative">
+                            <div class="hh-header">
+                                <div class="back-btn">‹</div>
+                                <div>
+                                    <div style="font-size:15px;font-weight:700;color:#111827">Acompanhamento</div>
+                                    <div style="font-size:11px;color:#9ca3af">Escolha até 1 item</div>
+                                </div>
+                                <div style="margin-left:auto;font-size:11px;color:#6b7280">Opcional</div>
+                            </div>
+                            <div style="background:#f9fafb;min-height:520px;padding-bottom:80px">
+                                <!-- Barra de progresso indicando que é parte do fluxo de item -->
+                                <div
+                                    style="padding:10px 16px;background:#fff0eb;display:flex;align-items:center;gap:8px;font-size:11px;color:#e8410a;font-weight:600">
+                                    🍕 Pizza Grande — Calabresa + 4 Queijos adicionada!
+                                </div>
+                                <div
+                                    style="padding:12px 16px 6px;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:.06em">
+                                    🥤 Bebidas</div>
+                                <!-- Lista de opções tipo checkbox -->
+                                <div style="padding:0 16px;display:flex;flex-direction:column;gap:8px">
+                                    <!-- Item não selecionado -->
+                                    <label
+                                        style="display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border-radius:12px;border:1.5px solid #e5e7eb;cursor:pointer">
+                                        <input type="checkbox" style="display:none">
+                                        <div
+                                            style="width:22px;height:22px;border-radius:6px;border:2px solid #d1d5db;background:#fff;flex-shrink:0">
+                                        </div>
+                                        <div style="flex:1">
+                                            <div style="font-size:13px;font-weight:600;color:#111827">Guaraná Antarctica
+                                                1Lt</div>
+                                            <div style="font-size:11px;color:#9ca3af">Lata gelada</div>
+                                        </div>
+                                        <div style="font-size:12px;font-weight:700;color:#e8410a">R$ 6,90</div>
+                                    </label>
+                                    <!-- Item selecionado -->
+                                    <label
+                                        style="display:flex;align-items:center;gap:12px;padding:14px;background:#fff8f6;border-radius:12px;border:1.5px solid #e8410a;cursor:pointer">
+                                        <input type="checkbox" checked style="display:none">
+                                        <div
+                                            style="width:22px;height:22px;border-radius:6px;background:#e8410a;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                            <span style="color:#fff;font-size:13px;font-weight:700">✓</span>
+                                        </div>
+                                        <div style="flex:1">
+                                            <div style="font-size:13px;font-weight:600;color:#e8410a">Guaraná Indaiá 2Lt
+                                            </div>
+                                            <div style="font-size:11px;color:#e8410a;opacity:.7">Garrafa — serve até 4
+                                                pessoas</div>
+                                        </div>
+                                        <div style="font-size:12px;font-weight:700;color:#e8410a">R$ 10,90</div>
+                                    </label>
+                                    <label
+                                        style="display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border-radius:12px;border:1.5px solid #e5e7eb;cursor:pointer">
+                                        <input type="checkbox" style="display:none">
+                                        <div
+                                            style="width:22px;height:22px;border-radius:6px;border:2px solid #d1d5db;background:#fff;flex-shrink:0">
+                                        </div>
+                                        <div style="flex:1">
+                                            <div style="font-size:13px;font-weight:600;color:#111827">Coca-Cola 2Lt
+                                            </div>
+                                            <div style="font-size:11px;color:#9ca3af">Garrafa gelada</div>
+                                        </div>
+                                        <div style="font-size:12px;font-weight:700;color:#e8410a">R$ 11,90</div>
+                                    </label>
+                                    <label
+                                        style="display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border-radius:12px;border:1.5px solid #e5e7eb;cursor:pointer">
+                                        <input type="checkbox" style="display:none">
+                                        <div
+                                            style="width:22px;height:22px;border-radius:6px;border:2px solid #d1d5db;background:#fff;flex-shrink:0">
+                                        </div>
+                                        <div style="flex:1">
+                                            <div style="font-size:13px;font-weight:600;color:#111827">Água Mineral 500ml
+                                            </div>
+                                            <div style="font-size:11px;color:#9ca3af">Com ou sem gás</div>
+                                        </div>
+                                        <div style="font-size:12px;font-weight:700;color:#e8410a">R$ 3,90</div>
+                                    </label>
+                                </div>
+                                <div
+                                    style="padding:12px 16px 6px;font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:.06em;margin-top:8px">
+                                    🍟 Outros</div>
+                                <div style="padding:0 16px;display:flex;flex-direction:column;gap:8px">
+                                    <label
+                                        style="display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border-radius:12px;border:1.5px solid #e5e7eb;cursor:pointer">
+                                        <input type="checkbox" style="display:none">
+                                        <div
+                                            style="width:22px;height:22px;border-radius:6px;border:2px solid #d1d5db;background:#fff;flex-shrink:0">
+                                        </div>
+                                        <div style="flex:1">
+                                            <div style="font-size:13px;font-weight:600;color:#111827">Borda Recheada c/
+                                                Catupiry</div>
+                                            <div style="font-size:11px;color:#9ca3af">Adicional na pizza atual</div>
+                                        </div>
+                                        <div style="font-size:12px;font-weight:700;color:#e8410a">+R$ 8,00</div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div
+                                style="position:absolute;bottom:0;left:0;right:0;padding:12px 16px;background:#fff;border-top:1px solid #f3f4f6;display:flex;gap:8px">
+                                <button
+                                    style="flex:1;padding:14px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:13px;font-weight:600;background:#fff;cursor:pointer;font-family:inherit;color:#374151">Pular</button>
+                                <button
+                                    style="flex:2;padding:14px;background:#e8410a;color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">Adicionar
+                                    Guaraná Indaiá +R$10,90</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="device-frame">
+                    <div class="device-label">📋 Regras de Domínio Definidas</div>
+                    <div style="padding:8px">
+                        <div style="background:#1e293b;border-radius:10px;padding:14px;margin-bottom:12px">
+                            <p style="font-size:12px;font-weight:700;color:#f1f5f9;margin-bottom:10px">🍕 Regras de
+                                Sabores por Tamanho</p>
+                            <div style="display:flex;flex-direction:column;gap:6px">
+                                <div
+                                    style="display:flex;justify-content:space-between;font-size:12px;padding:8px;background:#0f172a;border-radius:6px">
+                                    <span style="color:#94a3b8">Pizza Grande (35cm+)</span><span
+                                        style="color:#22c55e;font-weight:700">2 sabores (meio a meio)</span>
+                                </div>
+                                <div
+                                    style="display:flex;justify-content:space-between;font-size:12px;padding:8px;background:#0f172a;border-radius:6px">
+                                    <span style="color:#94a3b8">Pizza Média (30cm)</span><span
+                                        style="color:#fbbf24;font-weight:700">1 sabor</span>
+                                </div>
+                                <div
+                                    style="display:flex;justify-content:space-between;font-size:12px;padding:8px;background:#0f172a;border-radius:6px">
+                                    <span style="color:#94a3b8">Pizza Pequena (25cm)</span><span
+                                        style="color:#fbbf24;font-weight:700">1 sabor</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="background:#1e293b;border-radius:10px;padding:14px;margin-bottom:12px">
+                            <p style="font-size:12px;font-weight:700;color:#f1f5f9;margin-bottom:10px">💰 Regra de Preço
+                                Meio a Meio</p>
+                            <p style="font-size:11px;color:#94a3b8;line-height:1.7">O preço cobrado é o do sabor mais
+                                caro entre as duas metades. Ex: Calabresa (R$42,90) + 4 Queijos (R$48,90) → cobrado
+                                R$48,90.</p>
+                        </div>
+                        <div style="background:#1e293b;border-radius:10px;padding:14px;margin-bottom:12px">
+                            <p style="font-size:12px;font-weight:700;color:#f1f5f9;margin-bottom:10px">🥤
+                                Acompanhamentos</p>
+                            <p style="font-size:11px;color:#94a3b8;line-height:1.7">Aparece após a seleção de sabores de
+                                cada pizza. Permite escolher até N itens por grupo (bebidas, bordas etc.). Pode ser
+                                pulado.</p>
+                        </div>
+                        <div style="background:#1e293b;border-radius:10px;padding:14px">
+                            <p style="font-size:12px;font-weight:700;color:#f1f5f9;margin-bottom:10px">📝 Campo de
+                                Observação</p>
+                            <p style="font-size:11px;color:#94a3b8;line-height:1.7">Campo de texto livre, opcional, por
+                                item. Aparece na tela de confirmação do sabor. Exibido em destaque laranja no card do
+                                pedido no painel Manager e na impressão.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ G: COMBO FLOW ════ -->
+    <div id="section-combo" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Direção G — Fluxo de Combo <span class="badge badge-novel">UX Proprietária</span></h2>
+                <p>1 Pizza Grande (meio a meio) + 1 Pizza Média (1 sabor) + Refrigerante · Fluxo sequencial por item</p>
+            </div>
+            <div style="background:#1e293b;border-radius:16px;padding:24px;max-width:800px;margin:0 auto">
+                <p style="font-size:13px;font-weight:600;color:#f1f5f9;margin-bottom:20px">📋 Fluxo completo para: <em
+                        style="color:#f97316">Combo Família — Pizza G + Pizza M + Refri</em></p>
+                <div style="display:flex;flex-direction:column;gap:0">
+                    <!-- STEP 1 -->
+                    <div style="display:flex;gap:16px;align-items:flex-start">
+                        <div style="display:flex;flex-direction:column;align-items:center">
+                            <div
+                                style="width:36px;height:36px;border-radius:50%;background:#e8410a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0">
+                                1</div>
+                            <div style="width:2px;flex:1;background:#334155;min-height:40px"></div>
+                        </div>
+                        <div style="background:#0f172a;border-radius:10px;padding:14px;flex:1;margin-bottom:8px">
+                            <p style="font-size:13px;font-weight:700;color:#f1f5f9">Cardápio → Seleciona Combo Família
+                            </p>
+                            <p style="font-size:11px;color:#64748b;margin-top:4px">Toca no card do combo. Modal exibe os
+                                itens incluídos e o preço. Botão "Montar Combo"</p>
+                        </div>
+                    </div>
+                    <!-- STEP 2 -->
+                    <div style="display:flex;gap:16px;align-items:flex-start">
+                        <div style="display:flex;flex-direction:column;align-items:center">
+                            <div
+                                style="width:36px;height:36px;border-radius:50%;background:#e8410a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0">
+                                2</div>
+                            <div style="width:2px;flex:1;background:#334155;min-height:40px"></div>
+                        </div>
+                        <div style="background:#0f172a;border-radius:10px;padding:14px;flex:1;margin-bottom:8px">
+                            <p style="font-size:13px;font-weight:700;color:#f1f5f9">🍕 Pizza Grande — Meio a Meio (Passo
+                                1)</p>
+                            <p style="font-size:11px;color:#64748b;margin-top:4px">Tela E: escolhe 1º sabor da pizza
+                                grande. Ex: Calabresa</p>
+                        </div>
+                    </div>
+                    <!-- STEP 3 -->
+                    <div style="display:flex;gap:16px;align-items:flex-start">
+                        <div style="display:flex;flex-direction:column;align-items:center">
+                            <div
+                                style="width:36px;height:36px;border-radius:50%;background:#e8410a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0">
+                                3</div>
+                            <div style="width:2px;flex:1;background:#334155;min-height:40px"></div>
+                        </div>
+                        <div style="background:#0f172a;border-radius:10px;padding:14px;flex:1;margin-bottom:8px">
+                            <p style="font-size:13px;font-weight:700;color:#f1f5f9">🍕 Pizza Grande — Meio a Meio (Passo
+                                2) + Obs</p>
+                            <p style="font-size:11px;color:#64748b;margin-top:4px">Escolhe 2º sabor. Ex: Frango c/
+                                Catupiry. Campo obs: "sem cebola"</p>
+                        </div>
+                    </div>
+                    <!-- STEP 4 -->
+                    <div style="display:flex;gap:16px;align-items:flex-start">
+                        <div style="display:flex;flex-direction:column;align-items:center">
+                            <div
+                                style="width:36px;height:36px;border-radius:50%;background:#7c3aed;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0">
+                                4</div>
+                            <div style="width:2px;flex:1;background:#334155;min-height:40px"></div>
+                        </div>
+                        <div
+                            style="background:#0f172a;border-radius:10px;padding:14px;flex:1;margin-bottom:8px;border-left:3px solid #7c3aed">
+                            <p style="font-size:13px;font-weight:700;color:#a78bfa">🥤 Acompanhamento da Pizza Grande
+                                (Tela F)</p>
+                            <p style="font-size:11px;color:#64748b;margin-top:4px">Seleção de bebida/borda — pode pular
+                            </p>
+                        </div>
+                    </div>
+                    <!-- STEP 5 -->
+                    <div style="display:flex;gap:16px;align-items:flex-start">
+                        <div style="display:flex;flex-direction:column;align-items:center">
+                            <div
+                                style="width:36px;height:36px;border-radius:50%;background:#e8410a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0">
+                                5</div>
+                            <div style="width:2px;flex:1;background:#334155;min-height:40px"></div>
+                        </div>
+                        <div style="background:#0f172a;border-radius:10px;padding:14px;flex:1;margin-bottom:8px">
+                            <p style="font-size:13px;font-weight:700;color:#f1f5f9">🍕 Pizza Média — 1 Sabor + Obs</p>
+                            <p style="font-size:11px;color:#64748b;margin-top:4px">Lista de sabores (seleção única, não
+                                meio a meio). Ex: Portuguesa. Campo obs: "bem passada"</p>
+                        </div>
+                    </div>
+                    <!-- STEP 6 -->
+                    <div style="display:flex;gap:16px;align-items:flex-start">
+                        <div style="display:flex;flex-direction:column;align-items:center">
+                            <div
+                                style="width:36px;height:36px;border-radius:50%;background:#7c3aed;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0">
+                                6</div>
+                            <div style="width:2px;flex:1;background:#334155;min-height:40px"></div>
+                        </div>
+                        <div
+                            style="background:#0f172a;border-radius:10px;padding:14px;flex:1;margin-bottom:8px;border-left:3px solid #7c3aed">
+                            <p style="font-size:13px;font-weight:700;color:#a78bfa">🥤 Acompanhamento do Refri (incluso
+                                no combo)</p>
+                            <p style="font-size:11px;color:#64748b;margin-top:4px">Tela F simplificada: escolhe qual
+                                refrigerante. Ex: Guaraná 2Lt</p>
+                        </div>
+                    </div>
+                    <!-- STEP 7 -->
+                    <div style="display:flex;gap:16px;align-items:flex-start">
+                        <div style="display:flex;flex-direction:column;align-items:center">
+                            <div
+                                style="width:36px;height:36px;border-radius:50%;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0">
+                                7</div>
+                        </div>
+                        <div style="background:#0f172a;border-radius:10px;padding:14px;flex:1">
+                            <p style="font-size:13px;font-weight:700;color:#22c55e">🛒 Carrinho — Combo Montado</p>
+                            <p style="font-size:11px;color:#64748b;margin-top:4px">Resumo: Pizza G (Calabresa + Frango)
+                                · obs: sem cebola · Pizza M (Portuguesa) · obs: bem passada · Guaraná 2Lt · Total: R$
+                                98,70</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    style="margin-top:20px;padding:14px;background:#0f172a;border-radius:10px;border-left:3px solid #f97316">
+                    <p style="font-size:12px;font-weight:700;color:#f97316;margin-bottom:6px">💡 Nota de UX — Combo sem
+                        refrigerante incluso</p>
+                    <p style="font-size:11px;color:#64748b;line-height:1.7">Se o combo não incluir refrigerante, a Tela
+                        F aparece no final do fluxo com a oferta de adicionar bebida opcionalmente (cross-sell natural e
+                        não invasivo).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('section-' + id).classList.add('active');
+            event.target.classList.add('active');
+            // star interaction
+            document.querySelectorAll('.stars').forEach(s => {
+                s.querySelectorAll('.star').forEach((star, i) => {
+                    star.onclick = () => { s.querySelectorAll('.star').forEach((st, j) => st.classList.toggle('active', j <= i)) };
+                });
+            });
+        }
+        // init stars
+        document.querySelectorAll('.stars .star').forEach((star, i, all) => {
+            star.onclick = () => all.forEach((st, j) => st.classList.toggle('active', j <= i));
+        });
+    </script>
+</body>
+
+</html>
