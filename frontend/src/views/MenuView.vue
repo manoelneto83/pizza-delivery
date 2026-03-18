@@ -3,19 +3,20 @@ import { onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useMenuStore } from '../stores/menu.store'
 import ProductCard from '../components/ProductCard.vue'
+import ProductFilter from '../components/menu/ProductFilter.vue'
 import IconField from 'primevue/iconfield'
 import InputIcon from 'primevue/inputicon'
 import InputText from 'primevue/inputtext'
 import Skeleton from 'primevue/skeleton'
 
 const menuStore = useMenuStore()
-const { filteredProducts, loading, searchQuery, errorMsg } = storeToRefs(menuStore)
+const { filteredProducts, loading, searchQuery, selectedCategory, errorMsg } = storeToRefs(menuStore)
 
 onMounted(() => {
   // Simulate network delay to show the fast skeleton pre-fetch
   setTimeout(() => {
     menuStore.fetchProducts()
-  }, 800)
+  }, 400) // Reduced delay for better UX
 })
 </script>
 
@@ -34,6 +35,8 @@ onMounted(() => {
           />
         </IconField>
       </div>
+
+      <ProductFilter />
     </header>
 
     <main class="menu-content">

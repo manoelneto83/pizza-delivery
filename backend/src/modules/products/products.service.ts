@@ -1,4 +1,5 @@
 import { ProductsRepository } from './products.repository'
+import { GetProductsQuery } from './products.validation'
 
 export class ProductsService {
   private repository: ProductsRepository
@@ -7,7 +8,7 @@ export class ProductsService {
     this.repository = new ProductsRepository()
   }
 
-  async getActiveProducts(query?: string) {
-    return this.repository.findAllActive(query)
+  async getActiveProducts(filters?: GetProductsQuery) {
+    return this.repository.findAllActive(filters)
   }
 }

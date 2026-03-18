@@ -42,7 +42,7 @@ story_location: "d:/workspaces/workspace_html/pizza-delivery/_bmad-output/implem
 development_status:
   epic-1: in-progress
   1-1-visualizacao-e-busca-no-cardapio: done
-  1-2-filtros-de-categoria-e-tamanho: ready-for-dev
+  1-2-filtros-de-categoria-e-tamanho: done
   epic-1-retrospective: optional
 
   epic-2: backlog

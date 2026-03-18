@@ -1,6 +1,6 @@
 # Story 1.2: Filtros de Categoria e Tamanho
 
-Status: ready-for-dev
+Status: done
 
 <!-- Note: Validation is optional. Run validate-create-story for quality check before dev-story. -->
 
@@ -23,19 +23,19 @@ Status: ready-for-dev
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Backend - Suporte a filtros na API de Produtos
-  - [ ] Criar `backend/src/modules/products/products.validation.ts` com esquema Zod para filtros (category, size)
-  - [ ] Atualizar `products.controller.ts` para ler e validar parâmetros da query
-  - [ ] Atualizar `products.service.ts` e `repository.ts` para aplicar filtros na query Prisma
-- [ ] Task 2: Frontend - Lógica de Filtros na Store
-  - [ ] Atualizar `frontend/src/stores/menu.store.ts` para incluir `selectedCategory` e `selectedSize`
-  - [ ] Expandir `filteredProducts` (computed) para aplicar os novos filtros combinados com a busca por nome
-- [ ] Task 3: Frontend - Interface de Filtros (UX)
-  - [ ] Criar componente `frontend/src/components/menu/ProductFilter.vue` usando PrimeVue `SelectButton` ou `Tabs`
-  - [ ] Implementar visual de badges/seletores conforme especificação de UX (Laranja quente `#E8410A`)
-- [ ] Task 4: Integração Final
-  - [ ] Injetar `ProductFilter.vue` na `MenuView.vue`
-  - [ ] Garantir responsividade (horizontal scroll em mobile se necessário)
+- [x] Task 1: Backend - Suporte a filtros na API de Produtos
+  - [x] Criar `backend/src/modules/products/products.validation.ts` com esquema Zod para filtros (category, size)
+  - [x] Atualizar `products.controller.ts` para ler e validar parâmetros da query
+  - [x] Atualizar `products.service.ts` e `repository.ts` para aplicar filtros na query Prisma
+- [x] Task 2: Frontend - Lógica de Filtros na Store
+  - [x] Atualizar `frontend/src/stores/menu.store.ts` para incluir `selectedCategory` e `selectedSize`
+  - [x] Expandir `filteredProducts` (computed) para aplicar os novos filtros combinados com a busca por nome
+- [x] Task 3: Frontend - Interface de Filtros (UX)
+  - [x] Criar componente `frontend/src/components/menu/ProductFilter.vue` usando PrimeVue `SelectButton` ou `Tabs`
+  - [x] Implementar visual de badges/seletores conforme especificação de UX (Laranja quente `#E8410A`)
+- [x] Task 4: Integração Final
+  - [x] Injetar `ProductFilter.vue` na `MenuView.vue`
+  - [x] Garantir responsividade (horizontal scroll em mobile se necessário)
 
 ## Dev Notes
 

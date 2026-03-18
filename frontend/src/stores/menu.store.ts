@@ -20,13 +20,19 @@ export const useMenuStore = defineStore('menu', () => {
   const products = ref<Product[]>([])
   const loading = ref<boolean>(false)
   const searchQuery = ref<string>('')
+  const selectedCategory = ref<string | null>(null)
+  const selectedSize = ref<string | null>(null)
   const errorMsg = ref<string | null>(null)
 
   const fetchProducts = async () => {
     loading.value = true
     try {
       errorMsg.value = null
-      const response = await api.get('/products')
+      const params: Record<string, string> = {}
+      if (selectedCategory.value) params.category = selectedCategory.value
+      if (selectedSize.value) params.size = selectedSize.value
+      
+      const response = await api.get('/products', { params })
       products.value = response.data.data
     } catch (error) {
       console.error('Failed to fetch products', error)
@@ -38,18 +44,30 @@ export const useMenuStore = defineStore('menu', () => {
   }
 
   const filteredProducts = computed(() => {
-    if (!searchQuery.value) return products.value
-    const query = searchQuery.value.toLowerCase()
-    return products.value.filter(p => 
-      p.name.toLowerCase().includes(query) || 
-      p.description.toLowerCase().includes(query)
-    )
+    let result = products.value
+
+    if (searchQuery.value) {
+      const query = searchQuery.value.toLowerCase()
+      result = result.filter(p => 
+        p.name.toLowerCase().includes(query) || 
+        p.description.toLowerCase().includes(query)
+      )
+    }
+
+    if (selectedCategory.value) {
+      // If we filtered on server, this might be redundant but good for consistency
+      result = result.filter(p => p.categoryId === selectedCategory.value)
+    }
+
+    return result
   })
 
   return {
     products,
     loading,
     searchQuery,
+    selectedCategory,
+    selectedSize,
     errorMsg,
     fetchProducts,
     filteredProducts
